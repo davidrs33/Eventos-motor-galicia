@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Eventos Motor Galicia</title>
+<meta property="og:title" content="Eventos Motor Galicia"><meta property="og:description" content="Concentraciones, salones y quedadas de clásicos en Galicia."><meta property="og:image" content="finde.png">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#0b1520">
+<meta name="claude:search" content="Agenda de eventos de coches en Galicia: concentraciones, salones y quedadas de clásicos. Se pueden filtrar próximos y pasados. Diseño editorial minimalista.">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,700;1,800&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7f5f1;--card:#fffefc;--ink:#2a3636;--mute:#6f7b78;--line:#e3dfd7;--acc:#35706a;--on:#fff;--soft:#e4efe9;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#121615;--card:#1a2120;--ink:#e9eeec;--mute:#9fb0ab;--line:#2a3331;--acc:#8fcfc4;--on:#0f1514;--soft:#233230;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#121615;--card:#1a2120;--ink:#e9eeec;--mute:#9fb0ab;--line:#2a3331;--acc:#8fcfc4;--on:#0f1514;--soft:#233230;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:300 16px/1.65 Inter,system-ui,sans-serif}
+.w{max-width:960px;margin:auto;padding:0 24px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:28px 0;font-size:13px;font-weight:500;letter-spacing:.14em;text-transform:uppercase}
+nav span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--acc);margin-right:10px}
+a{color:var(--acc);text-underline-offset:3px}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:300;line-height:1.1}
+.hero{display:grid;grid-template-columns:1.3fr 1fr;gap:48px;align-items:end;padding:56px 0 72px}
+@media(max-width:760px){.hero{grid-template-columns:1fr;gap:32px;padding:32px 0 48px}}
+h1{font-size:clamp(44px,8vw,84px);font-weight:200;letter-spacing:-.03em}
+.sub{color:var(--mute);max-width:30em;margin-top:20px;font-size:17px}
+#nx{background:var(--acc);color:var(--on);border-radius:4px 40px 4px 40px;padding:32px}
+#nx small{font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.8}
+#nx h2{font-size:30px;margin:12px 0 8px;overflow-wrap:anywhere}#nx p{opacity:.85;font-size:15px}
+#nx a{display:inline-block;margin-top:16px;color:inherit;font-weight:500}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:1px solid var(--line);background:none;border-radius:4px;padding:8px 18px;min-height:44px;font-weight:400;transition:.2s}
+button:hover{border-color:var(--acc);color:var(--acc)}
+.tabs{display:flex;gap:28px;flex-wrap:wrap;border-bottom:1px solid var(--line);align-items:center}
+.tabs button[data-f]{border:0;border-bottom:2px solid transparent;border-radius:0;padding:8px 0;margin-bottom:-1px;font-size:15px;color:var(--mute)}
+.tabs button[aria-pressed=true]{background:none;color:var(--ink);border-color:var(--acc)}
+.tabs .main{margin-left:auto;margin-bottom:6px}
+.main{background:var(--acc);color:var(--on);border-color:var(--acc)}.main:hover{color:var(--on);opacity:.88}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+#grid{margin:8px 0 96px}
+.mes{font:200 15px/1 Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);padding:44px 0 8px}
+.ev{display:grid;grid-template-columns:84px 1fr 112px;gap:24px;align-items:center;padding:24px 0;border-bottom:1px solid var(--line)}
+@media(max-width:560px){.ev{grid-template-columns:60px 1fr 72px;gap:14px}.dia b{font-size:36px!important}}
+.dia{text-align:center;line-height:1}.dia b{display:block;font:200 52px/1 Fraunces,serif;letter-spacing:-.04em}.dia span{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--acc)}
+.info h3{font-size:24px;overflow-wrap:anywhere}.info p{color:var(--mute);font-size:14px;margin-top:4px}
+.info a{display:inline-block;font-size:14px;margin-top:8px}
+.th{aspect-ratio:4/3;border-radius:4px 20px 4px 20px;overflow:hidden;background:linear-gradient(140deg,#d6e8e0,#dcd8f0 60%,#f0e2d8)}
+.th img{width:100%;height:100%;object-fit:cover}
+.row{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.info .row button{min-height:36px;padding:4px 14px;font-size:14px}
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--mute);font-size:14px}
+#key{border:0;opacity:.4;min-width:44px}
+dialog{margin:auto;width:min(420px,92vw);background:var(--card);color:var(--ink);border:0;border-radius:4px 32px 4px 32px;padding:28px}
+dialog::backdrop{background:#1a242380;backdrop-filter:blur(4px)}
+label{display:block;font-size:14px;margin-top:14px;color:var(--mute)}
+input{width:100%;padding:11px 14px;margin-top:4px;background:var(--bg);border:1px solid var(--line);border-radius:4px}
+#msg,#err{color:var(--acc);font-size:14px;margin-top:8px}[hidden]{display:none!important}
+select{width:100%;padding:11px 14px;margin-top:4px;background:var(--bg);border:1px solid var(--line);border-radius:4px;font:inherit;color:inherit}
+.tabs select{width:auto;margin:0 0 6px auto;padding:8px 12px;min-height:44px}.tabs .main{margin-left:0}
+#cd{font:200 26px/1.2 Fraunces,Georgia,serif;margin-top:16px}
+.cal{display:inline-block;position:relative;font-size:14px;margin-top:8px}
+.cal summary{cursor:pointer;color:var(--acc);list-style:none;min-height:24px}.cal summary::after{content:" ▾"}.cal[open] summary::after{content:" ▴"}
+.cal summary::-webkit-details-marker{display:none}
+.cal[open]{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:8px 14px}.cal a{display:block;padding:6px 0}
+#mapw{margin:0 0 96px;display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center}
+@media(max-width:700px){#mapw{grid-template-columns:1fr}}
+#map{width:100%;max-height:520px}#mapw p{color:var(--mute);font-size:14px;margin-top:12px}
+.cmh{display:flex;align-items:center;justify-content:space-between;padding:32px 0 16px}.cmh h2{font-size:28px;display:block}.cmh h2::first-letter{text-transform:uppercase}.cmh button{min-width:44px;font-size:20px}
+.cg{display:grid;grid-template-columns:repeat(7,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.cg>*{background:var(--card)}.cg .wd{font-size:12px;letter-spacing:.1em;color:var(--mute);text-align:center;padding:8px 0}
+button.cell{display:block;border:0;border-radius:0;min-height:88px;padding:6px;text-align:left;font-size:13px;line-height:1.3;white-space:normal;vertical-align:top;overflow:hidden}
+button.cell:hover{background:var(--soft);color:inherit}.cell.off{opacity:.35}.cell.today>b{background:var(--acc);color:var(--on);border-radius:99px;padding:0 6px}
+.cell.sel{outline:2px solid var(--acc);outline-offset:-2px}
+.chip{display:block;background:var(--soft);border-radius:3px;padding:1px 5px;margin-top:3px;font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:560px){button.cell{min-height:54px;padding:4px}.chip{font-size:0;width:6px;height:6px;padding:0;border-radius:50%;display:inline-block;margin:3px 1px 0;background:var(--acc)}}
+#loc{font-size:14px;color:var(--acc);margin-top:6px}
+html:root:root:root{--bg:#0b1520;--card:#112233;--ink:#eaf2f7;--mute:#93a8b8;--line:#1f3347;--acc:#2fd3e6;--on:#04131b;--soft:#16324b;color-scheme:dark}
+body{background:linear-gradient(115deg,transparent 0 52%,#0f6fb41f 52% 70%,transparent 70%),radial-gradient(800px 400px at 90% -100px,#1b9db033,transparent),var(--bg)}
+h1,h2,h3,.dia b,#cd{font-family:"Barlow Condensed","Arial Narrow",Impact,sans-serif;font-style:italic;font-weight:800;text-transform:uppercase;letter-spacing:.01em}
+h1{font-size:clamp(52px,10vw,112px);line-height:.95;letter-spacing:-.005em}
+h1,.dia b{background:linear-gradient(180deg,#fff 45%,#aebdca);-webkit-background-clip:text;background-clip:text;color:transparent}
+h3{font-size:26px;font-weight:700}.dia b{font-size:56px;font-weight:700}
+#nx{background:linear-gradient(135deg,#2fd3e6,#0b7f98);color:#04131b;border-radius:4px 40px 4px 40px}#nx h2{font-size:38px;font-weight:800}#nx p,#nx small{opacity:.9}
+#cd{font-size:30px;font-weight:700}
+.th{background:linear-gradient(140deg,#14405c,#0f6f86 60%,#1b9db0)}
+.mes{color:var(--acc);font-weight:400}
+.main{color:#04131b}nav span::before{box-shadow:0 0 12px var(--acc)}
+article.ev{transition:background .2s}article.ev:hover{background:#ffffff06}
+a.wa{display:inline-flex;align-items:center;gap:10px;margin-top:24px;padding:12px 22px;border:1px solid var(--acc);border-radius:4px;color:var(--ink);text-decoration:none;transition:.25s}
+a.wa::before{content:"";width:9px;height:9px;border-radius:50%;background:#25d366;box-shadow:0 0 10px #25d366}a.wa:hover{background:var(--acc);color:var(--on)}
+nav div{display:flex;gap:24px}
+.cta{margin:0 0 80px;padding:40px;border:1px solid var(--line);border-radius:4px 40px 4px 40px;background:linear-gradient(135deg,var(--card),var(--soft))}.cta p{color:var(--mute);margin-top:8px}
+.ev.big{grid-template-columns:84px 1fr 300px;padding:32px 0}.ev.big .th{aspect-ratio:16/10}
+@media(max-width:700px){.ev.big{grid-template-columns:60px 1fr}.ev.big .th{grid-column:1/-1;order:3}}
+.ev.past{grid-template-columns:56px 1fr;padding:14px 0;gap:16px}.ev.past .th{display:none}.ev.past h3{font-size:20px;font-weight:700}.ev.past .dia b{font-size:34px}.ev.past .dia,.ev.past h3{opacity:.72}.ev.past .info p{font-size:13px}
+[data-f=past]{font-size:13px!important;opacity:.7}
+.imgbtn{all:unset;display:block;width:100%;height:100%;cursor:zoom-in}.imgbtn:focus-visible{outline:2px solid var(--acc);outline-offset:-4px}
+.th img{transition:transform .7s ease}.ev:hover .th img{transform:scale(1.05)}
+#lb{width:auto;max-width:94vw;padding:0;background:none;box-shadow:none;overflow:visible}#lb img{display:block;max-width:94vw;max-height:88vh;border-radius:8px;cursor:zoom-out}
+@keyframes up{from{opacity:0;transform:translateY(18px)}}
+.hero>*{animation:up .9s cubic-bezier(.2,.7,.2,1) both}.hero>*+*{animation-delay:.15s}
+.js .rv{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}.js .rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.hero>*{animation:none}.js .rv{opacity:1;transform:none;transition:none}.th img{transition:none}}
+#q{flex:1 1 220px;width:auto;margin:0}.filtros{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.filtros select{width:auto;margin:0;min-height:44px}
+.acc{display:flex;gap:4px 16px;flex-wrap:wrap;align-items:center;font-size:14px;margin-top:8px}.acc a,.acc .cal{margin:0;display:inline-block}
+.info .st{display:inline-block;background:#ffb454;color:#1b1200;font-weight:500;font-size:13px;border-radius:3px;padding:1px 8px;margin-bottom:4px}
+.ev.off h3{text-decoration:line-through}.ev.hit{background:var(--soft)}
+.mas summary{cursor:pointer;color:var(--acc);font-size:14px;margin-top:8px;width:max-content}
+.hero{padding:32px 0 48px}.filtros{margin-bottom:8px}.ev.big{grid-template-columns:84px 1fr 220px;padding:24px 0}
+@media(max-width:700px){.ev.big{grid-template-columns:60px 1fr}}
+body{background:var(--bg)}
+#mdat summary{cursor:pointer;color:var(--acc);margin-top:16px;min-height:32px}
+.ev.big .th.cartel{aspect-ratio:4/5;width:100%;max-width:220px;justify-self:end}
+@media(max-width:700px){.ev.big .th.cartel{justify-self:start}}
+.ev.big .th.cartel{border:2px solid var(--acc);box-shadow:0 10px 30px #0009,0 0 18px #2fd3e655}
+</style></head><body>
+<div class="w">
+<nav><span>Eventos Motor Galicia</span><div><a href="https://www.facebook.com/eventosmotorgalicia/" target="_blank" rel="noopener">Facebook</a><a href="https://whatsapp.com/channel/0029Vb7ZYKX72WTpTdqEk11S" target="_blank" rel="noopener">WhatsApp</a></div></nav>
+<div class="hero"><div><h1>El motor se vive en Galicia.</h1>
+<p class="sub">Concentraciones, salones y quedadas de clásicos. Busca tu próxima cita y arranca.</p><a class="wa" href="https://whatsapp.com/channel/0029Vb7ZYKX72WTpTdqEk11S" target="_blank" rel="noopener">Únete al canal de WhatsApp</a></div><aside id="nx" hidden></aside></div>
+<div class="tabs">
+<button data-f="next" aria-pressed="true">Próximos</button><button data-f="finde" aria-pressed="false">Este finde</button><button data-f="cal" aria-pressed="false">Calendario</button><button data-f="past" aria-pressed="false">Celebrados</button>
+
+<button id="add" class="main" hidden>+ Añadir evento</button>
+<button id="imp" hidden>Importar de Facebook</button></div>
+<div class="filtros"><input id="q" type="search" placeholder="Buscar evento o localidad" aria-label="Buscar evento o localidad"><select id="prov" aria-label="Filtrar por provincia"><option value="">Toda Galicia</option><option>A Coruña</option><option>Lugo</option><option>Ourense</option><option>Pontevedra</option></select><select id="tipo" aria-label="Filtrar por tipo"><option value="">Todos los tipos</option><option>Concentración</option><option>Salón</option><option>Rally</option><option>Tuning</option><option>Clásicos</option><option>Motos</option></select></div>
+<section id="drafts" hidden></section>
+<main id="grid"></main>
+<section id="mapw"><div><h2 style="font-size:28px">Mapa</h2><p>Pulsa un punto o una provincia.</p></div><svg id="map" viewBox="0 0 390 420" role="img" aria-label="Mapa de Galicia con los eventos"></svg></section>
+<p id="sus" hidden><a>Suscríbete al calendario</a></p>
+<footer>Confirma fecha y horario con la organización antes de ir. <button id="key" aria-label="Acceso organizador">•</button></footer>
+</div>
+<dialog id="login"><h2>Acceso organizador</h2><form method="dialog" id="lf"><label>Contraseña<input type="password" id="pw" required></label><p id="err" role="alert"></p><div class="row"><button type="button" class="x">Cancelar</button><button class="main" id="go">Entrar</button></div></form></dialog>
+<dialog id="new"><h2>Nuevo evento</h2><form id="nf">
+<label>Nombre<input name="t" required maxlength="100"></label>
+<label>Fecha de inicio<input name="d" type="date" required></label>
+<label>Lugar (acaba con la localidad)<input name="l" required maxlength="100" placeholder="Recinto ferial, Lalín"></label><p id="loc" role="status"></p>
+<label>Estado<select name="st"><option value="">Confirmado</option><option>Cancelado</option><option>Aplazado</option></select></label>
+<label>Foto (opcional)<input name="f" type="file" accept="image/*"></label>
+<details id="mdat"><summary>Más datos (opcional)</summary><label>Fecha de fin (opcional)<input name="e" type="date"></label>
+<label>Tipo<select name="tp"><option value="">Automático según el nombre</option><option>Concentración</option><option>Salón</option><option>Rally</option><option>Tuning</option><option>Clásicos</option><option>Motos</option></select></label>
+<label>Hora (opcional)<input name="h" maxlength="40"></label><label>Precio (opcional)<input name="pr" maxlength="40"></label>
+<label>Inscripción (opcional)<input name="ins" maxlength="80"></label><label>Organiza (opcional)<input name="org" maxlength="80"></label>
+<label>Enlace a la publicación (opcional)<input name="u" type="url" placeholder="https://www.facebook.com/..."></label>
+</details>
+<p id="msg" role="status"></p><div class="row"><button type="button" class="x">Cerrar</button><button class="main">Guardar</button></div></form></dialog>
+<dialog id="lb"><img id="lbi" alt=""></dialog>
+<dialog id="fbd"><h2>Publicaciones de Facebook</h2>
+<label>Token de la página (se guarda solo en este navegador)<input id="tok" type="password" autocomplete="off"></label>
+<div class="row"><button type="button" class="x">Cerrar</button><button type="button" class="main" id="pull">Traer publicaciones</button></div>
+<div id="posts" role="status" style="margin-top:16px"></div></dialog>
+<script type="module">
+const V="https://www.gstatic.com/firebasejs/13.4.0/firebase-";
+// 1) PEGA AQUÍ la configuración de tu proyecto de Firebase
+const firebaseConfig={
+  apiKey:"AIzaSyC0bQlADUJiy94PPkCFGyN0CzRI64PUM5M",
+  authDomain:"eventos-motor-gal.firebaseapp.com",
+  projectId:"eventos-motor-gal",
+  appId:"1:1030786058254:web:f6825f3f36e2bfa79e545f"
+};
+const EMAIL="admin@eventosmotorgalicia.app";
+const $=s=>document.querySelector(s);
+const base=[
+["2027-02-20","2027-02-21","Retro Galicia 2027","IFEVI, Vigo"],
+["2027-03-03","2027-03-07","Salón del Automóvil de Vigo","IFEVI, Vigo"],
+["2026-04-24","2026-04-26","XVIII Galiexpo Motor Show","IFEVI, Vigo"],
+["2026-04-19","","VI Xuntanza Clásicos","Taboadela, Ourense"],
+["2026-04-19","","Concentración Clásicos Muiños","Tui, Pontevedra"],
+["2026-04-11","","3ª Quedada Clásicos A Tendiña","Moeche, A Coruña"],
+["2026-03-01","","Quedada Clásicos FEVA","Museo MAHI, Arteixo"],
+["2026-02-21","2026-02-22","XV Retro Galicia","IFEVI, Vigo"],
+["2026-01-24","","VII Concentración Clásicos","Trasmañó, Redondela"]
+].map(([d,e,t,l],n)=>({d,e,t,l,id:"base"+n}));
+let editing=null,pending="",pags=new Set();
+let extra=[],f="next",admin=false,db=null,auth=null,F={},A={};
+const el=(n,t,c)=>{const x=document.createElement(n);if(t)x.textContent=t;if(c)x.className=c;return x};
+const fmt=(s,o)=>new Date(s+"T12:00").toLocaleDateString("es-ES",o);
+const PATHS={"A Coruña":"M241.8 22.8L242.8 26.7L240.8 28.0L241.5 32.9L239.2 32.5L243.1 38.3L242.8 40.3L239.5 40.6L237.2 46.7L238.5 48.4L239.2 53.2L234.9 54.5L235.5 55.8L233.6 60.3L235.5 64.8L234.9 68.4L231.9 72.6L230.3 80.3L226.3 82.6L226.3 84.6L223.7 89.7L215.1 88.4L212.8 92.0L214.8 94.9L214.4 102.6L205.5 112.7L209.5 116.2L203.6 132.0L207.2 147.6L209.8 151.4L206.2 156.6L211.8 172.8L211.5 179.9L210.2 183.4L206.2 186.7L207.5 189.2L203.2 194.1L201.3 194.4L198.0 200.2L194.0 200.6L191.4 203.5L188.7 202.8L187.4 199.6L184.8 199.3L180.8 201.8L180.2 199.9L177.5 201.2L170.9 198.0L168.3 200.9L165.6 200.9L167.0 205.4L160.7 202.8L157.4 205.7L157.7 207.3L154.1 206.0L151.5 200.9L147.2 203.5L149.2 204.1L149.2 210.9L145.9 214.1L140.6 212.2L137.0 217.0L138.3 218.6L134.7 220.9L128.7 221.2L125.4 218.6L122.1 219.6L115.9 219.0L114.2 221.6L109.9 221.2L109.3 226.7L106.6 226.7L102.7 224.8L98.4 227.7L92.8 228.7L91.1 234.5L87.2 240.6L84.9 239.3L81.6 242.6L77.3 240.6L78.6 238.0L74.3 233.5L73.0 237.1L71.7 248.7L68.1 247.1L69.7 243.5L65.7 241.9L60.5 248.7L62.8 252.9L57.8 253.2L56.8 256.1L52.9 256.8L53.2 262.3L48.6 266.5L45.3 266.5L46.9 259.7L44.6 255.8L42.3 254.5L38.4 256.1L39.7 250.3L41.3 250.3L42.3 246.4L44.6 244.2L46.0 240.3L47.6 228.3L49.9 227.7L49.9 224.5L52.6 221.9L58.2 220.3L59.8 215.1L62.8 211.9L66.1 210.6L65.1 206.4L64.8 210.6L59.8 209.6L58.2 213.8L54.5 211.9L53.9 214.4L48.9 213.2L49.6 210.2L41.7 212.8L44.3 216.1L40.4 218.6L39.4 222.5L36.4 219.0L34.7 219.6L31.5 212.2L29.1 210.2L34.4 208.0L35.7 205.4L34.7 201.5L32.4 201.2L29.5 195.1L30.8 190.9L32.8 188.9L27.8 187.6L25.8 181.2L22.9 180.8L24.5 186.7L20.6 186.7L19.3 181.8L16.9 181.8L16.9 184.7L13.3 185.4L11.7 194.1L10.0 191.2L11.0 188.9L7.7 185.7L9.7 179.2L12.0 177.0L13.6 169.5L11.0 168.2L9.0 161.1L13.0 160.2L14.6 156.3L13.6 151.8L15.6 153.1L19.6 149.2L22.2 149.2L22.9 151.8L26.5 149.2L28.2 144.7L26.5 140.5L24.5 145.3L21.2 144.0L20.2 138.2L22.2 139.2L24.9 136.6L25.8 131.7L26.8 133.3L29.1 131.4L34.4 131.1L39.4 133.7L42.7 133.0L50.9 124.3L52.6 126.6L54.2 124.3L60.1 124.6L58.2 118.2L54.5 117.2L52.6 115.2L57.5 111.4L60.5 112.0L65.1 111.0L64.4 105.6L69.7 105.6L72.0 106.5L73.7 102.6L76.0 101.0L77.0 104.3L79.6 104.6L80.3 107.2L84.9 110.1L93.4 112.0L103.7 108.8L107.0 106.5L110.9 105.9L116.8 107.8L120.1 106.5L124.8 100.4L121.8 99.1L126.7 97.8L128.7 99.1L133.0 93.9L138.6 95.2L138.3 92.3L141.2 96.2L138.6 97.2L141.6 99.4L141.6 101.7L146.9 100.7L148.2 93.6L145.9 93.9L146.5 90.7L153.1 89.1L154.4 93.0L158.7 93.0L161.0 97.5L161.0 100.1L167.3 104.3L165.6 93.0L167.6 88.1L171.9 87.8L172.2 85.8L168.9 84.6L166.3 86.5L163.0 84.2L160.0 86.2L157.1 82.6L151.5 81.0L152.1 79.4L160.7 76.8L164.0 79.1L168.3 78.1L172.6 74.5L175.9 67.1L173.6 67.4L169.9 73.6L161.4 74.9L161.7 71.3L158.7 76.5L154.1 77.8L151.5 75.8L147.8 78.4L147.5 76.1L149.8 73.6L150.8 69.4L149.5 68.4L150.5 64.8L153.4 64.8L154.4 62.9L150.2 58.1L151.5 56.1L153.8 58.7L159.7 58.4L166.3 53.2L166.3 51.6L169.6 49.3L170.3 45.8L173.6 47.4L177.2 43.5L184.1 39.3L190.0 40.3L189.7 38.0L186.8 38.0L186.8 33.5L188.7 29.0L192.0 27.4L197.0 29.0L203.2 25.7L205.2 21.5L208.2 22.2L212.1 16.4L214.1 17.3L217.1 15.1L218.4 17.3L217.1 23.8L219.7 26.4L219.4 28.3L215.8 25.7L216.8 35.8L211.8 35.8L214.8 37.4L220.4 36.4L217.4 30.3L223.0 29.9L223.7 27.0L238.2 19.9L239.2 17.3L243.8 14.8L243.5 12.2L247.4 14.4L243.5 18.6L241.8 22.8ZM49.6 277.1L48.9 272.9L51.6 276.2L49.6 277.1Z","Lugo":"M208.2 254.2L210.8 251.6L213.8 244.2L214.4 237.7L213.8 234.5L218.1 228.7L216.4 226.1L212.1 223.2L208.8 222.8L204.9 219.3L200.6 212.5L200.9 207.7L204.2 202.2L202.6 200.2L200.3 201.5L198.0 200.2L201.3 194.4L203.2 194.1L207.5 189.2L206.2 186.7L210.2 183.4L211.5 179.9L211.8 172.8L206.2 156.6L209.8 151.4L207.2 147.6L203.6 132.0L209.5 116.2L205.5 112.7L214.4 102.6L214.8 94.9L212.8 92.0L215.1 88.4L223.7 89.7L226.3 84.6L226.3 82.6L230.3 80.3L231.9 72.6L234.9 68.4L235.5 64.8L233.6 60.3L235.5 55.8L234.9 54.5L239.2 53.2L238.5 48.4L237.2 46.7L239.5 40.6L242.8 40.3L243.1 38.3L239.2 32.5L241.5 32.9L240.8 28.0L242.8 26.7L241.8 22.8L244.5 24.1L245.8 20.6L249.1 21.2L251.0 19.3L252.0 25.4L255.3 26.1L254.3 29.6L254.7 35.1L257.0 35.1L259.9 31.6L258.6 28.3L262.6 27.7L262.9 24.1L267.5 22.5L269.2 25.4L272.1 24.4L276.1 25.4L274.5 27.4L275.8 29.3L284.7 32.2L285.3 33.5L292.3 35.8L292.3 38.0L295.9 44.8L297.2 44.5L301.5 51.3L308.4 55.1L306.1 58.4L308.7 59.7L309.7 56.1L318.3 57.7L320.0 59.0L327.5 57.7L331.5 59.0L335.1 58.4L339.7 61.0L337.8 68.4L337.8 74.5L331.2 79.1L330.2 83.3L325.9 85.2L323.6 83.9L319.3 83.9L319.6 88.4L318.6 93.6L321.3 95.2L324.2 93.3L325.9 95.5L325.2 103.9L327.5 104.6L329.5 109.1L335.1 109.8L334.1 116.5L335.5 121.1L341.7 127.2L343.0 125.3L344.4 128.5L348.6 129.1L349.6 132.0L347.3 136.6L350.6 143.0L353.6 143.4L358.9 138.8L361.2 138.5L362.8 132.7L368.1 136.9L370.7 141.4L369.7 145.3L364.1 149.8L363.5 151.8L359.9 151.8L356.9 155.3L355.9 153.7L351.6 155.0L349.0 158.5L348.6 164.0L347.0 161.8L345.0 166.0L350.0 171.8L349.6 164.7L352.3 163.4L353.3 167.6L357.9 172.1L361.8 171.8L368.4 178.6L367.8 184.4L370.4 187.0L368.8 189.2L370.7 196.4L367.8 194.4L363.5 195.4L367.8 205.4L364.1 209.3L363.8 212.5L360.5 214.4L358.9 217.7L353.9 221.9L351.0 219.0L347.0 226.4L346.0 224.8L342.4 225.4L337.8 230.9L342.4 237.1L342.0 240.9L337.8 243.5L337.1 250.3L339.7 253.2L336.1 257.1L334.1 262.3L335.8 263.9L333.1 268.4L329.8 278.4L327.9 278.7L322.9 282.6L322.9 285.5L320.3 289.1L319.3 294.3L317.3 295.9L314.7 304.9L310.7 298.1L312.0 292.6L308.1 292.0L305.1 287.2L301.8 287.2L299.5 284.2L293.9 283.9L290.3 285.9L287.6 283.3L276.8 288.4L271.2 292.0L265.9 293.3L259.9 289.1L254.0 293.3L251.7 288.4L247.4 285.5L244.5 285.5L241.8 283.6L240.2 279.7L236.2 278.7L234.2 279.7L230.6 277.8L229.9 275.5L234.9 273.9L231.3 271.0L227.3 273.9L216.1 267.8L210.5 268.4L212.5 265.8L209.2 264.9L214.1 262.3L214.1 260.0L210.8 258.7L208.2 254.2Z","Ourense":"M168.9 339.2L171.3 338.5L174.2 333.7L172.2 333.0L172.2 329.2L169.9 327.5L173.6 325.9L173.6 320.8L168.0 321.1L163.7 323.3L159.1 319.5L158.1 314.0L159.4 306.9L156.1 306.2L152.1 301.4L150.5 296.2L151.8 293.9L148.2 283.3L147.8 276.8L146.2 273.9L147.8 271.6L153.4 272.0L158.1 265.8L163.0 262.3L166.0 263.2L172.6 255.5L176.5 260.3L177.8 259.0L184.4 258.7L189.1 260.3L190.7 259.0L195.3 261.6L199.0 255.5L203.6 256.5L208.2 254.2L210.8 258.7L214.1 260.0L214.1 262.3L209.2 264.9L212.5 265.8L210.5 268.4L216.1 267.8L227.3 273.9L231.3 271.0L234.9 273.9L229.9 275.5L230.6 277.8L234.2 279.7L236.2 278.7L240.2 279.7L241.8 283.6L244.5 285.5L247.4 285.5L251.7 288.4L254.0 293.3L259.9 289.1L265.9 293.3L271.2 292.0L276.8 288.4L287.6 283.3L290.3 285.9L293.9 283.9L299.5 284.2L301.8 287.2L305.1 287.2L308.1 292.0L312.0 292.6L310.7 298.1L314.7 304.9L317.3 295.9L319.3 294.3L320.3 289.1L322.9 285.5L322.9 282.6L327.9 278.7L329.8 278.4L333.1 268.4L336.8 268.4L340.4 270.3L343.7 269.1L348.3 271.3L350.3 266.5L355.6 266.1L356.9 267.8L366.8 272.6L368.4 271.0L372.7 276.2L370.7 279.1L371.4 284.6L367.4 288.8L370.7 293.0L377.7 294.3L378.6 296.8L383.6 298.1L382.6 310.4L379.0 315.6L378.6 318.5L376.0 319.1L373.4 322.0L375.7 326.9L369.4 324.6L365.8 324.6L361.2 327.2L359.2 332.1L353.6 334.6L351.9 342.7L346.0 345.6L345.7 350.2L344.0 353.1L339.7 355.0L340.1 357.3L343.4 359.5L348.3 358.9L350.3 364.7L345.7 372.8L346.7 375.7L343.7 379.9L333.1 379.6L331.8 375.4L323.9 371.8L321.3 374.7L318.3 374.1L317.3 376.0L317.7 383.4L319.0 386.0L315.7 394.1L310.4 396.7L306.8 396.7L298.2 401.5L292.3 401.9L291.3 399.3L287.3 401.5L286.3 404.8L281.7 408.6L282.0 403.8L278.7 400.9L278.1 397.0L273.5 397.7L272.5 395.7L269.2 397.7L270.5 399.9L268.2 401.5L260.3 404.1L254.3 403.8L256.3 396.7L258.6 393.8L248.7 393.8L241.2 388.6L236.9 391.5L232.6 390.2L230.3 392.5L220.7 393.8L221.0 396.7L217.4 398.3L216.4 400.9L213.8 398.0L214.8 392.2L214.4 384.7L211.5 384.7L209.5 393.8L205.5 395.7L202.2 394.8L199.6 396.4L196.0 404.1L192.0 404.1L189.4 406.7L184.1 408.3L178.8 408.3L173.6 406.4L174.2 397.7L172.9 394.1L168.6 395.4L166.0 387.3L170.3 380.5L172.2 378.9L173.9 373.4L177.2 372.1L178.8 369.2L185.4 366.6L185.4 360.5L183.8 355.7L180.5 353.4L175.9 354.0L171.3 356.9L168.9 339.2Z","Pontevedra":"M60.1 298.8L59.5 293.9L62.1 292.0L60.1 298.8ZM63.8 327.5L65.4 321.4L66.1 326.6L63.8 327.5ZM91.5 232.2L92.8 228.7L98.4 227.7L102.7 224.8L106.6 226.7L109.3 226.7L109.9 221.2L114.2 221.6L115.9 219.0L122.1 219.6L125.4 218.6L128.7 221.2L134.7 220.9L138.3 218.6L137.0 217.0L140.6 212.2L145.9 214.1L149.2 210.9L149.2 204.1L147.2 203.5L151.5 200.9L154.1 206.0L157.7 207.3L157.4 205.7L160.7 202.8L167.0 205.4L165.6 200.9L168.3 200.9L170.9 198.0L177.5 201.2L180.2 199.9L180.8 201.8L184.8 199.3L187.4 199.6L188.7 202.8L191.4 203.5L194.0 200.6L198.0 200.2L200.3 201.5L202.6 200.2L204.2 202.2L200.9 207.7L200.6 212.5L204.9 219.3L208.8 222.8L212.1 223.2L216.4 226.1L218.1 228.7L213.8 234.5L214.4 237.7L213.8 244.2L210.8 251.6L208.2 254.2L203.6 256.5L199.0 255.5L195.3 261.6L190.7 259.0L189.1 260.3L184.4 258.7L177.8 259.0L176.5 260.3L172.6 255.5L166.0 263.2L163.0 262.3L158.1 265.8L153.4 272.0L147.8 271.6L146.2 273.9L147.8 276.8L148.2 283.3L151.8 293.9L150.5 296.2L152.1 301.4L156.1 306.2L159.4 306.9L158.1 314.0L159.1 319.5L163.7 323.3L168.0 321.1L173.6 320.8L173.6 325.9L169.9 327.5L172.2 329.2L172.2 333.0L174.2 333.7L171.3 338.5L168.9 339.2L165.0 343.4L162.0 342.1L160.0 345.6L157.7 345.3L153.4 349.2L150.5 349.8L149.2 353.4L143.6 352.4L141.9 354.7L138.6 354.0L134.7 355.3L133.0 353.4L121.1 354.4L121.1 357.3L117.8 359.2L110.9 358.6L105.6 359.9L101.4 364.1L101.0 369.2L98.7 371.5L93.1 374.1L88.8 377.0L87.2 383.1L82.9 386.7L77.9 388.6L72.3 395.1L70.0 396.0L68.7 393.5L69.7 390.2L68.1 386.7L67.7 374.4L68.7 369.2L67.7 367.0L68.1 359.9L66.4 356.6L67.1 353.4L65.7 347.6L68.7 347.9L71.3 345.6L75.6 347.6L77.3 346.6L77.3 341.4L73.3 340.1L77.9 337.6L78.3 332.4L83.5 329.2L85.9 324.0L89.5 324.6L91.5 321.4L93.4 321.7L94.8 318.2L98.7 317.2L100.0 314.3L103.0 312.0L105.6 313.0L107.9 310.4L106.6 308.2L108.3 304.3L108.3 300.7L106.0 299.8L103.3 302.7L104.7 304.6L100.7 307.8L102.3 310.4L96.7 314.0L93.4 314.3L92.5 312.0L85.5 318.2L82.9 317.5L82.2 320.4L78.3 318.2L77.0 319.8L71.3 316.2L72.0 309.1L77.3 314.9L77.9 308.5L75.6 301.7L80.6 302.3L81.9 304.6L87.5 301.0L89.5 295.2L94.4 290.4L95.4 291.0L101.7 284.9L98.1 285.9L96.7 282.3L93.4 285.5L89.2 287.2L84.9 292.0L78.3 290.1L75.0 293.3L71.0 287.8L68.7 286.8L70.0 283.3L68.4 279.1L59.8 277.1L61.1 274.2L64.1 274.9L67.4 273.6L68.7 270.0L71.3 270.3L72.3 275.5L70.0 277.8L70.7 280.4L76.0 278.4L77.6 279.7L76.0 273.6L77.9 269.7L78.6 264.2L76.3 266.5L76.6 261.9L75.3 259.7L76.3 254.8L79.3 254.8L85.2 248.7L83.9 247.1L91.1 236.7L91.5 232.2ZM70.0 264.9L68.7 263.2L70.4 258.7L67.7 256.5L69.4 255.2L72.0 258.4L70.0 264.9Z"};
+const CONC=[["Sarreaus","32",42.107,-7.603],["Taboadela","32",42.247,-7.827],["Xunqueira de Ambía","32",42.179,-7.716],["Xunqueira de Espadanedo","32",42.323,-7.636],["Larouco","32",42.355,-7.166],["Laza","32",42.1,-7.454],["Maside","32",42.42,-8.019],["Trasmiras","32",42.027,-7.624],["Abegondo","15",43.21,-8.296],["Ames","15",42.892,-8.648],["Aranga","15",43.223,-8.012],["Ares","15",43.438,-8.255],["Arteixo","15",43.3,-8.508],["Arzúa","15",42.926,-8.183],["Toques","15",42.97,-7.955],["Tordoia","15",43.088,-8.561],["Touro","15",42.858,-8.314],["Trazo","15",43.012,-8.54],["Valdoviño","15",43.604,-8.123],["Melón","32",42.275,-8.223],["A Baña","15",42.964,-8.753],["Bergondo","15",43.311,-8.25],["Vilasantar","15",43.073,-8.102],["Vilarmaior","15",43.358,-8.123],["Vimianzo","15",43.095,-9.037],["Zas","15",43.091,-8.926],["Cariño","15",43.726,-7.902],["Oza-Cesuras","15",43.183,-8.19],["Abadín","27",43.373,-7.492],["Betanzos","15",43.275,-8.222],["Boimorto","15",43.009,-8.13],["Boiro","15",42.679,-8.889],["Boqueixón","15",42.827,-8.423],["Brión","15",42.852,-8.721],["Cabana de Bergantiños","15",43.194,-8.897],["Cabanas","15",43.434,-8.131],["Camariñas","15",43.16,-9.145],["Cambre","15",43.278,-8.329],["A Capela","15",43.444,-8.043],["Carballo","15",43.212,-8.669],["Carnota","15",42.845,-9.102],["Carral","15",43.212,-8.362],["Cedeira","15",43.673,-8.006],["Cee","15",42.97,-9.195],["Verea","32",42.095,-7.993],["Cerceda","15",43.166,-8.483],["Cerdido","15",43.612,-7.964],["Coirós","15",43.24,-8.136],["Corcubión","15",42.932,-9.2],["Coristanco","15",43.161,-8.768],["A Coruña","15",43.346,-8.423],["Culleredo","15",43.275,-8.407],["Curtis","15",43.135,-8.047],["Dodro","15",42.723,-8.721],["Dumbría","15",42.988,-9.1],["Fene","15",43.462,-8.16],["Ferrol","15",43.51,-8.27],["Fisterra","15",42.938,-9.261],["Frades","15",43.045,-8.278],["Irixoa","15",43.287,-8.071],["Laxe","15",43.186,-9.018],["A Laracha","15",43.232,-8.554],["Lousame","15",42.765,-8.836],["Malpica de Bergantiños","15",43.297,-8.815],["Mañón","15",43.65,-7.735],["Mazaricos","15",42.93,-8.992],["Melide","15",42.933,-8.038],["Mesía","15",43.098,-8.234],["Miño","15",43.356,-8.178],["Moeche","15",43.565,-7.981],["Monfero","15",43.348,-7.999],["Mugardos","15",43.451,-8.236],["Muxía","15",43.058,-9.192],["Muros","15",42.805,-9.035],["Narón","15",43.539,-8.166],["Neda","15",43.498,-8.126],["Negreira","15",42.908,-8.818],["Noia","15",42.799,-8.874],["Oleiros","15",43.349,-8.332],["Ordes","15",43.092,-8.399],["Oroso","15",42.997,-8.387],["Ortigueira","15",43.65,-7.829],["Outes","15",42.851,-8.922],["Paderne","15",43.296,-8.164],["Padrón","15",42.758,-8.632],["O Pino","15",42.94,-8.323],["A Pobra do Caramiñal","15",42.625,-8.948],["Ponteceso","15",43.261,-8.879],["Pontedeume","15",43.401,-8.154],["As Pontes de García Rodríguez","15",43.464,-7.873],["Porto do Son","15",42.686,-8.988],["Rianxo","15",42.684,-8.785],["Ribeira","15",42.579,-9.013],["Rois","15",42.789,-8.725],["Sada","15",43.354,-8.282],["San Sadurniño","15",43.527,-8.047],["Santa Comba","15",43.045,-8.808],["Santiago de Compostela","15",42.911,-8.518],["Santiso","15",42.868,-8.071],["Sobrado","15",43.056,-7.999],["As Somozas","15",43.526,-7.92],["Teo","15",42.798,-8.565],["Val do Dubra","15",43.02,-8.655],["Vedra","15",42.78,-8.466],["Alfoz","27",43.503,-7.433],["Antas de Ulla","27",42.774,-7.903],["Baleira","27",43.043,-7.215],["Barreiros","27",43.519,-7.229],["Bóveda","27",42.635,-7.495],["Becerreá","27",42.882,-7.143],["Carballedo","27",42.524,-7.808],["Castro de Rei","27",43.172,-7.44],["A Merca","32",42.218,-7.903],["Begonte","27",43.157,-7.692],["Triacastela","27",42.761,-7.215],["Castroverde","27",43.023,-7.336],["Baralla","27",42.906,-7.252],["Burela","27",43.658,-7.365],["Cervantes","27",42.831,-6.966],["Cervo","27",43.645,-7.431],["O Corgo","27",42.93,-7.435],["Cospeito","27",43.223,-7.537],["Chantada","27",42.612,-7.803],["Folgoso do Courel","27",42.612,-7.176],["A Fonsagrada","27",43.134,-7.08],["Foz","27",43.577,-7.328],["Friol","27",43.041,-7.815],["Xermade","27",43.374,-7.797],["Guitiriz","27",43.207,-7.856],["Allariz","32",42.19,-7.804],["Guntín","27",42.902,-7.659],["Paderne de Allariz","32",42.277,-7.747],["O Incio","27",42.672,-7.369],["Xove","27",43.669,-7.512],["Padrenda","32",42.12,-8.155],["Láncara","27",42.845,-7.336],["Barbadás","32",42.302,-7.906],["Lourenzá","27",43.454,-7.284],["Lugo","27",43.001,-7.564],["Os Blancos","32",41.98,-7.757],["Meira","27",43.223,-7.26],["Mondoñedo","27",43.44,-7.367],["Monforte de Lemos","27",42.518,-7.493],["Monterroso","27",42.819,-7.802],["Muras","27",43.48,-7.664],["Navia de Suarna","27",42.958,-6.965],["Negueira de Muñiz","27",43.126,-6.89],["As Nogais","27",42.776,-7.101],["Ourol","27",43.561,-7.643],["A Bola","32",42.144,-7.898],["Outeiro de Rei","27",43.1,-7.608],["Punxín","32",42.37,-8.01],["Palas de Rei","27",42.896,-7.871],["Pantón","27",42.505,-7.648],["Paradela","27",42.742,-7.577],["Quintela de Leirado","32",42.125,-8.089],["O Páramo","27",42.835,-7.525],["A Pastoriza","27",43.301,-7.356],["Rairiz de Veiga","32",42.091,-7.855],["Pedrafita do Cebreiro","27",42.693,-7.084],["Pol","27",43.142,-7.331],["Carballeda de Avia","32",42.328,-8.187],["A Pobra do Brollón","27",42.564,-7.369],["A Pontenova","27",43.325,-7.184],["Portomarín","27",42.817,-7.684],["Quiroga","27",42.492,-7.194],["Ribadeo","27",43.513,-7.113],["Ribas de Sil","27",42.434,-7.295],["Ribeira de Piquín","27",43.191,-7.197],["Riotorto","27",43.325,-7.264],["Samos","27",42.712,-7.276],["Rábade","27",43.125,-7.62],["Sarria","27",42.773,-7.432],["O Saviñao","27",42.64,-7.648],["Sober","27",42.433,-7.561],["Taboada","27",42.718,-7.76],["Trabada","27",43.441,-7.178],["O Valadouro","27",43.539,-7.48],["O Vicedo","27",43.683,-7.671],["Vilalba","27",43.318,-7.663],["Viveiro","27",43.633,-7.589],["Amoeiro","32",42.398,-7.948],["A Arnoia","32",42.251,-8.132],["Avión","32",42.389,-8.274],["Baltar","32",41.934,-7.738],["Meaño","36",42.449,-8.785],["Bande","32",42.031,-7.971],["Baños de Molgas","32",42.227,-7.678],["O Barco de Valdeorras","32",42.416,-6.983],["Beade","32",42.325,-8.13],["Beariz","32",42.48,-8.279],["Boborás","32",42.444,-8.177],["O Bolo","32",42.297,-7.106],["Calvos de Randín","32",41.935,-7.855],["Carballeda de Valdeorras","32",42.345,-6.845],["O Carballiño","32",42.441,-8.077],["Cartelle","32",42.239,-8.022],["Castrelo do Val","32",42.039,-7.357],["Castrelo de Miño","32",42.294,-8.065],["Coles","32",42.407,-7.839],["Castro Caldelas","32",42.374,-7.404],["Cortegada","32",42.207,-8.149],["Cualedro","32",41.961,-7.594],["Celanova","32",42.159,-7.972],["Esgos","32",42.333,-7.699],["Cenlle","32",42.34,-8.079],["Gomesende","32",42.188,-8.1],["Chandrexa de Queixa","32",42.251,-7.376],["Entrimo","32",41.944,-8.139],["Xinzo de Limia","32",42.044,-7.705],["A Gudiña","32",42.038,-7.168],["O Irixo","32",42.514,-8.141],["Leiro","32",42.373,-8.158],["Lobeira","32",42.001,-8.048],["Lobios","32",41.875,-8.088],["Maceda","32",42.257,-7.599],["Manzaneda","32",42.27,-7.219],["A Mezquita","32",42.008,-7.033],["Montederramo","32",42.281,-7.506],["Monterrei","32",41.948,-7.52],["Muíños","32",41.934,-7.961],["Nogueira de Ramuín","32",42.396,-7.708],["Oímbra","32",41.871,-7.526],["Pazos de Borbén","36",42.287,-8.536],["Pontevedra","36",42.437,-8.62],["Ourense","32",42.35,-7.887],["Parada de Sil","32",42.364,-7.562],["Pontecesures","36",42.715,-8.637],["Redondela","36",42.278,-8.614],["O Pereiro de Aguiar","32",42.344,-7.78],["A Rúa","32",42.412,-7.123],["A Peroxa","32",42.456,-7.802],["Petín","32",42.367,-7.1],["Piñor","32",42.523,-8.012],["San Amaro","32",42.372,-8.062],["Porqueira","32",42.02,-7.843],["San Cibrao das Viñas","32",42.278,-7.852],["A Pobra de Trives","32",42.326,-7.277],["Pontedeva","32",42.169,-8.143],["Ramirás","32",42.183,-8.037],["Sandiás","32",42.111,-7.747],["Ribadavia","32",42.289,-8.138],["San Xoán de Río","32",42.386,-7.314],["Riós","32",41.972,-7.274],["Rubiá","32",42.467,-6.896],["San Cristovo de Cea","32",42.499,-7.956],["A Teixeira","32",42.37,-7.476],["Toén","32",42.307,-7.967],["A Veiga","32",42.265,-6.959],["Verín","32",41.907,-7.415],["Viana do Bolo","32",42.153,-7.079],["Vilamarín","32",42.463,-7.893],["Vilamartín de Valdeorras","32",42.448,-7.054],["Valga","36",42.69,-8.654],["Vigo","36",42.203,-8.715],["Vilar de Barrio","32",42.172,-7.56],["Vilar de Santos","32",42.096,-7.803],["Vilardevós","32",41.902,-7.301],["Vilaboa","36",42.352,-8.651],["Vila de Cruces","36",42.799,-8.221],["Vilagarcía de Arousa","36",42.598,-8.752],["Vilanova de Arousa","36",42.555,-8.778],["A Illa de Arousa","36",42.551,-8.872],["Cerdedo-Cotobade","36",42.5,-8.457],["Vilariño de Conso","32",42.151,-7.267],["Arbo","36",42.123,-8.32],["Barro","36",42.523,-8.647],["Baiona","36",42.092,-8.844],["Bueu","36",42.32,-8.783],["Caldas de Reis","36",42.616,-8.657],["Cambados","36",42.52,-8.793],["Campo Lameiro","36",42.544,-8.524],["Cangas","36",42.278,-8.809],["A Cañiza","36",42.203,-8.29],["Catoira","36",42.658,-8.707],["Covelo","36",42.271,-8.347],["Crecente","36",42.187,-8.21],["Cuntis","36",42.642,-8.556],["Dozón","36",42.59,-8.046],["A Estrada","36",42.687,-8.457],["Forcarei","36",42.58,-8.323],["Fornelos de Montes","36",42.331,-8.425],["Agolada","36",42.789,-8.032],["Gondomar","36",42.105,-8.746],["O Grove","36",42.472,-8.89],["A Guarda","36",41.902,-8.861],["Lalín","36",42.662,-8.132],["A Lama","36",42.412,-8.388],["Marín","36",42.361,-8.709],["Meis","36",42.498,-8.723],["Moaña","36",42.301,-8.714],["Mondariz","36",42.243,-8.444],["Mondariz-Balneario","36",42.221,-8.471],["Moraña","36",42.567,-8.584],["Mos","36",42.199,-8.622],["As Neves","36",42.122,-8.401],["Nigrán","36",42.145,-8.789],["Oia","36",42.022,-8.845],["O Porriño","36",42.134,-8.629],["Portas","36",42.565,-8.668],["Poio","36",42.441,-8.707],["Ponteareas","36",42.187,-8.514],["Ponte Caldelas","36",42.386,-8.516],["Ribadumia","36",42.513,-8.759],["Rodeiro","36",42.659,-7.945],["O Rosal","36",41.94,-8.834],["Salceda de Caselas","36",42.101,-8.574],["Salvaterra de Miño","36",42.105,-8.494],["Sanxenxo","36",42.419,-8.825],["Silleda","36",42.695,-8.276],["Soutomaior","36",42.336,-8.567],["Tomiño","36",42.005,-8.748],["Tui","36",42.066,-8.659]];
+const PN={15:"A Coruña",27:"Lugo",32:"Ourense",36:"Pontevedra"};
+const norm=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim();
+const AL={orense:"ourense","la coruna":"a coruna",coruna:"a coruna",santiago:"santiago de compostela",sanjenjo:"sanxenxo"};
+const CN=CONC.map(c=>({n:c[0],k:norm(c[0]),p:PN[c[1]],la:c[2],lo:c[3]}));
+function findTown(text){for(const s0 of String(text||"").split(/[,\-–(]/).map(norm).filter(Boolean)){const s=AL[s0]||s0,ex=CN.find(c=>c.k===s);if(ex)return ex;
+let best=null;const pad=" "+s+" ";for(const c of CN)if(c.k.length>=4&&pad.includes(" "+c.k+" ")&&(!best||c.k.length>best.k.length))best=c;if(best)return best}return null}
+const near=(la,lo)=>CN.reduce((b,c)=>{const d=(c.la-la)**2+((c.lo-lo)*.73)**2;return d<b[0]?[d,c]:b},[1e9,null])[1];
+const pos=v=>v.la!=null?[v.la,v.lo]:(t=>t?[t.la,t.lo]:null)(findTown(v.l));
+const provOf=v=>v.la!=null?near(v.la,v.lo).p:(findTown(v.l)||{}).p;
+const XY=(la,lo)=>[(lo+9.35)*146.6,(43.85-la)*200];
+let prov="",cy=null,cm=0,sel="";
+const ymd=s=>s.replaceAll("-","");
+const plus=s=>{const d=new Date(s+"T12:00");d.setDate(d.getDate()+1);return d.toLocaleDateString("sv")};
+function ics(v){return ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Eventos Motor Galicia//ES","BEGIN:VEVENT","UID:"+v.id+"@eventosmotorgalicia","DTSTAMP:"+new Date().toISOString().replace(/[-:]|\.\d{3}/g,""),"DTSTART;VALUE=DATE:"+ymd(v.d),"DTEND;VALUE=DATE:"+ymd(plus(v.e||v.d)),"SUMMARY:"+v.t.replace(/[,;]/g,m=>"\\"+m),"LOCATION:"+v.l.replace(/[,;]/g,m=>"\\"+m),"END:VEVENT","END:VCALENDAR"].join("\r\n")}
+function calMenu(v){const d=el("details","","cal"),g=el("a","Google Calendar"),i=el("a","Apple / Outlook (.ics)");
+g.href="https://calendar.google.com/calendar/render?"+new URLSearchParams({action:"TEMPLATE",text:v.t,dates:ymd(v.d)+"/"+ymd(plus(v.e||v.d)),location:v.l});g.target="_blank";g.rel="noopener";
+i.href="#";i.onclick=e=>{e.preventDefault();const a=el("a");a.href=URL.createObjectURL(new Blob([ics(v)],{type:"text/calendar"}));a.download="evento.ics";a.click()};
+d.append(el("summary","Añadir al calendario"),g,i);return d}
+function tick(){const c=$("#cd");if(!c)return;const s=new Date(c.dataset.d+"T00:00"),e=new Date(c.dataset.e+"T23:59:59"),n=new Date();
+if(n>=s){c.textContent=n<=e?"¡Es ahora!":"";return}
+const m=Math.floor((s-n)/6e4),d=Math.floor(m/1440);c.textContent="Faltan "+d+(d===1?" día, ":" días, ")+Math.floor(m%1440/60)+" h y "+m%60+" min"}
+setInterval(tick,30000);
+function drawMap(list){const NS="http://www.w3.org/2000/svg",svg=$("#map"),mk=(t,a)=>{const x=document.createElementNS(NS,t);for(const k in a)x.setAttribute(k,a[k]);return x};
+svg.replaceChildren();
+for(const[n,d]of Object.entries(PATHS)){const p=mk("path",{d,fill:prov===n?"var(--acc)":"var(--soft)","fill-opacity":prov===n?.35:1,stroke:"var(--card)","stroke-width":1.5,"stroke-linejoin":"round",style:"cursor:pointer"}),t=mk("title",{});t.textContent=n;p.append(t);
+p.onclick=()=>{prov=prov===n?"":n;$("#prov").value=prov;render()};svg.append(p)}
+const seen={};
+for(const v of list){const q=pos(v);if(!q)continue;const [x,y]=XY(...q),k=x.toFixed(0)+y.toFixed(0),n=seen[k]=(seen[k]||0)+1,
+c=mk("circle",{cx:x+(n-1)*11,cy:y,r:6,fill:"var(--acc)",stroke:"var(--card)","stroke-width":2,tabindex:0,style:"cursor:pointer"}),ti=mk("title",{});
+ti.textContent=v.t+" · "+v.l;c.append(ti);const go=()=>{const a=document.getElementById("e-"+v.id);a&&a.scrollIntoView({behavior:"smooth",block:"center"})};c.onclick=go;c.onkeydown=e=>{if(e.key==="Enter")go()};svg.append(c)}}
+document.documentElement.classList.add("js");
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.08});
+function reveal(){document.querySelectorAll(".rv:not(.in)").forEach((x,i)=>{x.style.transitionDelay=Math.min(i,6)*60+"ms";io.observe(x)})}
+const tipo=v=>{if(v.tp)return v.tp;const t=norm(v.t);return /\brall?ye?\b|subida|slalom/.test(t)?"Rally":/salon|feria/.test(t)?"Salón":/tuning|stance/.test(t)?"Tuning":/clasic|retro/.test(t)?"Clásicos":/\bmotos?\b|motera/.test(t)?"Motos":"Concentración"};
+let tp="",bus="",ancla=location.hash.slice(1);
+const link=(txt,href)=>{const a=el("a",txt);a.href=href;a.target="_blank";a.rel="noopener";return a};
+function extras(v,next){const m=el("details","","mas"),d=el("div","","acc"),url=pags.has(v.id)?new URL("e/"+v.id+".html",location.href).href:location.href.split("#")[0]+"#e-"+v.id;
+d.append(link("Compartir por WhatsApp","https://wa.me/?"+new URLSearchParams({text:(v.st?v.st.toUpperCase()+": ":"")+v.t+", "+fmt(v.d,{day:"numeric",month:"long"})+", "+v.l+"\n"+url})));
+if(next&&!v.st)d.append(link("Cómo llegar","https://www.google.com/maps/search/?"+new URLSearchParams({api:1,query:v.la!=null?v.la+","+v.lo:v.l+", Galicia"})),calMenu(v));
+const bc=el("button","Descargar cartel");bc.onclick=()=>cartel(v);d.append(bc);
+m.append(el("summary","Opciones"),d);return m}
+async function pintar(v){const W=1080,H=1350,c=el("canvas");c.width=W;c.height=H;const g=c.getContext("2d"),F1='"Barlow Condensed","Arial Narrow",sans-serif';
+await document.fonts.load("italic 800 100px "+F1).catch(()=>{});
+const PAL={"Concentración":["#ff6a3d","#7a1f3d"],"Salón":["#8b6cff","#1d1b5e"],"Rally":["#ffcf33","#8a3200"],"Tuning":["#ff3fa4","#3b1070"],"Clásicos":["#e0a458","#4a2a17"],"Motos":["#3ddc84","#0b4a4a"]},[c1,c2]=PAL[tipo(v)]||["#2fd3e6","#0b4f6c"];
+const bg=g.createLinearGradient(0,0,W,H);bg.addColorStop(0,c2);bg.addColorStop(1,"#070b12");g.fillStyle=bg;g.fillRect(0,0,W,H);
+const poli=(col,p)=>{g.fillStyle=col;g.beginPath();p.forEach(([a,b],i)=>i?g.lineTo(a,b):g.moveTo(a,b));g.fill()};
+poli(c1+"55",[[620,0],[820,0],[360,800],[160,800]]);poli(c1+"30",[[880,0],[960,0],[500,800],[420,800]]);
+let y=800;
+
+try{const i=new Image();i.src=v.img||"fondos/"+norm(tipo(v))+".jpg";await i.decode();const k=Math.min(W/i.width,700/i.height),w=i.width*k,h=i.height*k;g.drawImage(i,(W-w)/2,(700-h)/2,w,h);}catch{}
+for(let i=0;i<30;i++)for(let j=0;j<2;j++){g.fillStyle=(i+j)%2?"#fff":"#070b12";g.fillRect(i*36,700+j*36,36,36)}
+g.fillStyle=c1;g.fillRect(70,y-10,220,12);
+const texto=(t,px,color,peso,max)=>{g.fillStyle=color;g.font=peso+" "+px+"px "+F1;const l=[""];for(const p of t.split(" ")){const n=(l[l.length-1]+" "+p).trim();if(g.measureText(n).width>940&&l[l.length-1])l.push(p);else l[l.length-1]=n}
+for(const x of l.slice(0,max)){y+=px;g.fillText(x,70,y,940)}y+=20};
+const o={day:"numeric",month:"long",year:"numeric"};
+if(v.st)texto(v.st.toUpperCase(),70,"#ffb454","italic 800",1);
+texto(v.t.toUpperCase(),v.st?70:88,"#ffffff","italic 800",3);
+texto(fmt(v.d,o)+(v.e&&v.e!==v.d?" – "+fmt(v.e,o):""),56,c1,"700",2);
+texto(v.l,48,"#eaf2f7","700",2);
+texto([v.h,v.pr].filter(Boolean).join("  |  "),40,"#93a8b8","700",1);
+g.fillStyle="#93a8b8";g.font="700 36px "+F1;g.fillText("Eventos Motor Galicia",70,H-36);
+g.strokeStyle=c1;g.lineWidth=24;g.strokeRect(12,12,W-24,H-24);
+return c}
+async function cartel(v){(await pintar(v)).toBlob(b=>{const a=el("a");a.href=URL.createObjectURL(b);a.download="cartel-"+norm(v.t).replace(/ /g,"-")+".png";a.click()})}
+const hechos=new Map();
+function mini(v,t){const k=JSON.stringify(v),g=el("img"),bt=el("button","","imgbtn");g.alt="Cartel de "+v.t;bt.ariaLabel="Ampliar cartel de "+v.t;bt.append(g);t.append(bt);t.classList.add("cartel");
+if(!hechos.has(k))hechos.set(k,pintar(v).then(c=>c.toDataURL("image/jpeg",.85)));
+hechos.get(k).then(u=>{g.src=u;bt.onclick=()=>{$("#lbi").src=u;$("#lbi").alt=g.alt;$("#lb").showModal()}})}
+function rowEl(v,next){const a=el("article","",(next?"ev big":"ev past")+(v.st?" off":"")+" rv"),d=el("div","","dia"),i=el("div","","info"),t=el("div","","th");a.id="e-"+v.id;
+d.append(el("b",String(+v.d.slice(8))),el("span",v.e&&v.e!==v.d?"– "+(+v.e.slice(8))+" "+fmt(v.e,{month:"short"}).replace(".",""):fmt(v.d,{month:"short"}).replace(".","")));
+if(v.img){const g=el("img"),bt=el("button","","imgbtn");g.src=v.img;g.alt=v.t;bt.ariaLabel="Ampliar foto de "+v.t;bt.onclick=()=>{$("#lbi").src=v.img;$("#lbi").alt=v.t;$("#lb").showModal()};bt.append(g);t.append(bt)}else if(next)mini(v,t);
+if(v.st)i.append(el("span",v.st,"st"));
+i.append(el("h3",v.t),el("p",v.l),el("p",[v.h&&"Hora: "+v.h,v.pr&&"Precio: "+v.pr,v.ins&&"Inscripción: "+v.ins,v.org&&"Organiza: "+v.org].filter(Boolean).join(". ")));
+const x=extras(v,next);if(v.u&&v.u.startsWith("https://"))x.lastChild.append(link("Ver publicación",v.u));i.append(x);
+if(admin){const r=el("div","","row"),m2=el("button","Editar"),b=el("button","Eliminar");let ok;
+m2.onclick=()=>openForm(v);
+b.onclick=async()=>{if(!ok){ok=1;b.textContent="¿Seguro? Pulsa otra vez";return}
+try{const ref=F.doc(db,"eventos",v.id),{id,...data}=v;if(id.startsWith("base")||id.startsWith("fb_"))await F.setDoc(ref,{...data,hidden:true});else await F.deleteDoc(ref)}catch{b.textContent="No se pudo eliminar"}};
+r.append(m2,b);i.append(r)}
+a.append(d,i,t);return a}
+function borradores(){const box=$("#drafts"),l=admin?extra.filter(v=>v.draft&&!v.discarded):[];box.hidden=!l.length;
+box.replaceChildren(el("h2","Borradores ("+l.length+")"),...l.map(v=>{const a=el("div","","row"),r=el("button","Revisar y publicar"),x=el("button","Descartar");
+r.onclick=()=>openForm(v);x.onclick=async()=>{const{id,...data}=v;try{await F.setDoc(F.doc(db,"eventos",id),{...data,discarded:true})}catch{x.textContent="No se pudo"}};
+a.append(el("span",(v.t||"Sin nombre")+" · "+(v.d||"sin fecha")+" · "+(v.l||"sin lugar")),r,x);return a}))}
+function render(){
+borradores();
+const hoy=new Date().toLocaleDateString("sv"),next=f==="next"||f==="finde";
+const all=new Map([...base,...extra].map(v=>[v.id,v])),vis=[...all.values()].filter(v=>!v.hidden&&!v.draft),fl=v=>(!prov||provOf(v)===prov)&&(!tp||tipo(v)===tp)&&(!bus||norm([v.t,v.l,v.org||""].join(" ")).includes(bus));
+const up=vis.filter(v=>(v.e||v.d)>=hoy).sort((a,b)=>a.d.localeCompare(b.d));
+const nx=$("#nx"),n=up.find(v=>!v.st);nx.hidden=!n;nx.style.backgroundImage=n&&n.img?'linear-gradient(135deg,#2fd3f0f2,#0b7f98e6),url("'+n.img+'")':"";nx.style.backgroundSize="cover";nx.style.backgroundPosition="center";
+if(n){const o={day:"numeric",month:"long",year:"numeric"},c=el("div","","cd");c.id="cd";c.dataset.d=n.d;c.dataset.e=n.e||n.d;
+nx.replaceChildren(el("small","Próximo evento"),el("h2",n.t),el("p",fmt(n.d,o)+(n.e&&n.e!==n.d?" – "+fmt(n.e,o):"")+" · "+n.l),c);
+if(n.u&&n.u.startsWith("https://")){const k=el("a","Ver en Facebook ↗");k.href=n.u;k.target="_blank";k.rel="noopener";nx.append(k)}}
+const out=[];let ml;
+if(f==="cal"){
+if(cy===null){const b=(up[0]||{d:hoy}).d;cy=+b.slice(0,4);cm=+b.slice(5,7)-1}
+const fv=vis.filter(fl),by={},ym=cy+"-"+String(cm+1).padStart(2,"0");
+for(const v of fv){let d=v.d,k=0;while(d<=(v.e||v.d)&&k++<60){(by[d]=by[d]||[]).push(v);d=plus(d)}}
+const hd=el("div","","cmh"),pv=el("button","‹"),nt=el("button","›");pv.ariaLabel="Mes anterior";nt.ariaLabel="Mes siguiente";
+pv.onclick=()=>{cm--;if(cm<0){cm=11;cy--}sel="";render()};nt.onclick=()=>{cm++;if(cm>11){cm=0;cy++}sel="";render()};
+hd.append(pv,el("h2",new Date(cy,cm,1).toLocaleDateString("es-ES",{month:"long",year:"numeric"})),nt);
+const g=el("div","","cg");"L M X J V S D".split(" ").forEach(x=>g.append(el("div",x,"wd")));
+const off=(new Date(cy,cm,1).getDay()+6)%7;
+for(let i=0;i<42;i++){const dt=new Date(cy,cm,1-off+i,12),ds=dt.toLocaleDateString("sv"),b=el("button","","cell"),es=by[ds]||[];
+if(dt.getMonth()!==cm)b.classList.add("off");if(ds===hoy)b.classList.add("today");if(ds===sel)b.classList.add("sel");
+b.append(el("b",String(dt.getDate())));es.slice(0,2).forEach(v=>b.append(el("span",v.t,"chip")));if(es.length>2)b.append(el("span","+"+(es.length-2)+" más","chip"));
+b.onclick=()=>{sel=ds===sel?"":ds;render()};g.append(b)}
+out.push(hd,g);
+const mv=fv.filter(v=>v.d.slice(0,7)<=ym&&(v.e||v.d).slice(0,7)>=ym).sort((a,b)=>a.d.localeCompare(b.d));ml=mv;
+const dl=sel?(by[sel]||[]):mv;
+out.push(el("h2",sel?"Eventos del "+fmt(sel,{day:"numeric",month:"long"}):"Eventos del mes","mes rv"));
+dl.forEach(v=>out.push(rowEl(v,(v.e||v.d)>=hoy)));
+if(!dl.length)out.push(el("p","No hay eventos.","mes rv"))
+}else{
+const dom=new Date(hoy+"T12:00");dom.setDate(dom.getDate()+(7-dom.getDay())%7);const su=dom.toLocaleDateString("sv");dom.setDate(dom.getDate()-2);const vi=dom.toLocaleDateString("sv"),ini=vi>hoy?vi:hoy;
+const list=(f==="finde"?up.filter(v=>v.d<=su&&(v.e||v.d)>=ini):next?up:vis.filter(v=>(v.e||v.d)<hoy).sort((a,b)=>b.d.localeCompare(a.d))).filter(fl);ml=list;let mes="";
+for(const v of list){const m=v.d.slice(0,7);
+if(m!==mes){mes=m;out.push(el("h2",fmt(v.d,{month:"long",year:"numeric"}),"mes rv"))}
+out.push(rowEl(v,next))}
+if(!out.length)out.push(el("p","No hay eventos con este filtro.","mes rv"))}
+$("#grid").replaceChildren(...out);drawMap(ml);tick();reveal();irAncla()}
+function irAncla(){if(!ancla.startsWith("e-"))return;const v=[...base,...extra].find(v=>"e-"+v.id===ancla);if(!v)return;
+const x=document.getElementById(ancla);if(!x){if(f==="next"&&(v.e||v.d)<new Date().toLocaleDateString("sv"))$("[data-f=past]").click();return}
+ancla="";x.classList.add("hit");setTimeout(()=>x.scrollIntoView({block:"center"}),300)}
+addEventListener("hashchange",()=>{ancla=location.hash.slice(1);irAncla()});
+function showLoc(){const t=findTown($("#nf").elements.l.value);$("#loc").textContent=t?"Localidad detectada: "+t.n+" ("+t.p+")":"Escribe la localidad al final, por ejemplo «Recinto ferial, Lalín»."}
+$("#nf").elements.l.oninput=showLoc;
+$("#lb").onclick=()=>$("#lb").close();
+$("#q").oninput=e=>{bus=norm(e.target.value);sel="";render()};
+$("#tipo").onchange=e=>{tp=e.target.value;sel="";render()};
+$("#prov").onchange=e=>{prov=e.target.value;sel="";render()};
+document.querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>{f=b.dataset.f;document.querySelectorAll("[data-f]").forEach(c=>c.setAttribute("aria-pressed",c===b));render()});
+document.querySelectorAll(".x").forEach(b=>b.onclick=()=>b.closest("dialog").close());
+$("#key").onclick=()=>{if(admin){A.signOut(auth)}else{$("#lf").reset();$("#err").textContent="";$("#login").showModal()}};
+$("#lf").onsubmit=async ev=>{ev.preventDefault();if(!auth){$("#err").textContent="Firebase no está configurado.";return}
+try{await A.signInWithEmailAndPassword(auth,EMAIL,$("#pw").value);$("#login").close()}
+catch{$("#err").textContent="No se pudo entrar. Revisa la contraseña y la conexión."}};
+function openForm(v){editing=v||null;pending="";const q=$("#nf");q.reset();$("#msg").textContent="";
+$("#new h2").textContent=v?"Editar evento":"Nuevo evento";
+if(v){for(const k of ["t","d","e","l","u","tp","st","h","pr","ins","org"])q.elements[k].value=v[k]||""}
+$("#mdat").open=false;showLoc();$("#new").showModal()}
+$("#add").onclick=()=>openForm();
+async function shrink(file){const i=await createImageBitmap(file),k=Math.min(1,1400/Math.max(i.width,i.height)),c=el("canvas");c.width=i.width*k;c.height=i.height*k;c.getContext("2d").drawImage(i,0,0,c.width,c.height);return c.toDataURL("image/jpeg",.76)}
+$("#nf").onsubmit=async ev=>{ev.preventDefault();const q=ev.target,m=$("#msg"),g=q.querySelector(".main");
+if(!db){m.textContent="No se puede guardar en esta vista.";return}
+const file=q.f.files[0],v={d:q.d.value,e:q.e.value,t:q.t.value.trim(),l:q.l.value.trim(),u:q.u.value.trim()};for(const k of ["tp","st","h","pr","ins","org"])v[k]=q[k].value.trim();
+if(v.u&&!v.u.startsWith("https://")){m.textContent="El enlace debe empezar por https://";return}
+if(editing&&editing.img)v.img=editing.img;else if(pending)v.img=pending;
+if(v.e&&v.e<v.d){m.textContent="La fecha de fin es anterior a la de inicio.";return}
+g.disabled=true;m.textContent="Guardando…";
+if(!findTown(v.l))try{const r=await fetch("https://nominatim.openstreetmap.org/search?"+new URLSearchParams({q:v.l+", Galicia, España",format:"jsonv2",limit:1,countrycodes:"es"})),j=await r.json(),la=+j[0].lat,lo=+j[0].lon;if(la>41.7&&la<43.9&&lo>-9.4&&lo<-6.7){v.la=+la.toFixed(4);v.lo=+lo.toFixed(4)}}catch{}
+try{if(file){v.img=await shrink(file);if(v.img.length>900000)throw 0}
+if(editing)await F.setDoc(F.doc(db,"eventos",editing.id),v);else await F.addDoc(F.collection(db,"eventos"),v);
+$("#new").close()}
+catch{m.textContent="No se pudo guardar. Revisa las reglas de Firebase o prueba con otra foto."}
+g.disabled=false};
+render();
+fetch("auto.json",{cache:"no-store"}).then(r=>r.json()).then(j=>{pags=new Set(j.ids);$("#sus a").href=j.cal.replace("https:","webcal:");$("#sus").hidden=false;render()}).catch(()=>{});
+if(firebaseConfig.apiKey!=="PEGA_AQUI")(async()=>{
+const app=(await import(V+"app.js")).initializeApp(firebaseConfig);
+F=await import(V+"firestore.js");A=await import(V+"auth.js");
+db=F.getFirestore(app);auth=A.getAuth(app);
+A.onAuthStateChanged(auth,u=>{admin=!!u;$("#add").hidden=$("#imp").hidden=!u;render()});
+F.onSnapshot(F.collection(db,"eventos"),q=>{extra=q.docs.map(d=>({...d.data(),id:d.id}));render()},e=>console.error(e));
+})().catch(e=>console.error(e));
+const MESES="enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre".split(" ");
+function guessDate(t,created){let m=t.match(/(\d{1,2})[\/-](\d{1,2})[\/-](\d{4})/),d,mo,y;
+if(m)[,d,mo,y]=m;else{m=t.match(new RegExp("(\\d{1,2})\\s+de\\s+("+MESES.join("|")+")(?:\\s+(?:de\\s+)?(\\d{4}))?","i"));if(!m)return"";
+d=m[1];mo=MESES.indexOf(m[2].toLowerCase())+1;y=m[3];
+if(!y){const c=new Date(created);y=c.getFullYear()+(new Date(c.getFullYear(),mo-1,+d+1)<c?1:0)}}
+return y+"-"+String(mo).padStart(2,"0")+"-"+String(d).padStart(2,"0")}
+async function usePost(p){const t=p.message||"";$("#fbd").close();openForm();const q=$("#nf").elements;
+q.t.value=(t.split("\n")[0]||"").slice(0,100);q.d.value=guessDate(t,p.created_time);
+q.l.value=((t.match(/(?:lugar:|📍)\s*(.+)/i)||[])[1]||"").slice(0,100);showLoc();q.u.value=p.permalink_url||"";
+if(p.full_picture)try{const img=await shrink(await(await fetch(p.full_picture)).blob());if(img.length<900000){pending=img;$("#msg").textContent="Foto de Facebook incluida. Revisa los datos."}}catch{$("#msg").textContent="No se pudo copiar la foto: elígela a mano."}}
+$("#imp").onclick=()=>{try{$("#tok").value=localStorage.getItem("fbtok")||""}catch{}$("#fbd").showModal()};
+$("#pull").onclick=async()=>{const box=$("#posts"),tok=$("#tok").value.trim();
+try{tok?localStorage.setItem("fbtok",tok):localStorage.removeItem("fbtok")}catch{}
+if(!tok){box.textContent="Pega el token de la página.";return}
+box.textContent="Cargando…";
+try{const r=await fetch("https://graph.facebook.com/v27.0/me/posts?"+new URLSearchParams({fields:"message,created_time,permalink_url,full_picture",limit:15,access_token:tok}));
+const j=await r.json();if(j.error)throw new Error(j.error.message);
+const known=new Set(extra.map(v=>v.u).filter(Boolean));
+box.replaceChildren(...j.data.filter(p=>p.message&&!known.has(p.permalink_url)).map(p=>{const a=el("div"),b=el("button","Usar como evento");b.onclick=()=>usePost(p);
+a.style.cssText="border-top:1px solid var(--line);padding:12px 0";a.append(el("small",new Date(p.created_time).toLocaleDateString("es-ES")),el("p",p.message.slice(0,200)),b);return a}));
+if(!box.children.length)box.textContent="No hay publicaciones nuevas."}
+catch(e){box.textContent="Error de Facebook: "+e.message}};
+</script></body></html>
