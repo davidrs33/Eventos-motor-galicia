@@ -1,0 +1,25 @@
+name: Automatizar web
+on:
+  schedule: [{cron: "17 6 * * *"}]
+  workflow_dispatch:
+permissions: {contents: write}
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - run: npm install --no-save sharp@0.34.3
+      - run: node auto.mjs
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
+          ADMIN_PASSWORD: ${{ secrets.ADMIN_PASSWORD }}
+          FB_TOKEN: ${{ secrets.FB_TOKEN }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          NEOCITIES_KEY: ${{ secrets.NEOCITIES_KEY }}
+      - run: |
+          git config user.name bot
+          git config user.email bot@users.noreply.github.com
+          git add docs
+          git diff --cached --quiet || (git commit -m "calendario" && git push)
